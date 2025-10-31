@@ -1,0 +1,23 @@
+# Book settings
+title: "A Multi-Representation Approach to Automated Galaxy Classification using CLIP, ViT, and FiftyOne: A Study on the Galaxy10 DECals Dataset"
+author: "Sk Salman Parbhage"
+logo: ""
+only_build_toc_files: true
+
+execute:
+  execute_notebooks: "off"   # Keeps your existing outputs; set 'auto' to re-run cells
+
+latex:
+  latex_engine: "pdflatex"
+
+html:
+  use_repository_button: true
+  use_edit_page_button: true
+  use_issues_button: true
+  extra_navbar: "Made with 💫 Jupyter Book"
+
+repository:
+  url: https://github.com/parbhage/galaxy10
+  path_to_book: ""
+  branch: main
+

@@ -1,0 +1,21 @@
+format: jb-book
+root: 00_setup_verification
+
+parts:
+  - caption: "Data & Preprocessing"
+    chapters:
+      - file: 01_data_exploration
+        title: "Data Exploration"
+      - file: 02_model_embeddings
+        title: "Model Embedding"
+
+  - caption: "Modeling & Ensemble Learning"
+    chapters:
+      - file: 03_ensemble_training
+        title: "Training and Results"
+
+  - caption: "Voxel51 Integration & Visualization Analysis"
+    chapters:
+      - file: 04_visualization
+        title: "Feature Visualization and Analysis"
+
