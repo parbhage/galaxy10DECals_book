@@ -1,0 +1,65 @@
+Traceback (most recent call last):
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/nbclient/client.py", line 1319, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/salix/miniconda3/envs/galaxy10/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import sys
+import os
+import time
+import h5py
+import numpy as np
+import pandas as pd
+import joblib
+from PIL import Image
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
+import umap
+
+import fiftyone as fo
+import fiftyone.brain as fob
+
+# Add project root to path
+project_root = os.path.abspath('..')
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from src.config import DATASET_PATH, N_JOBS, EMBEDDINGS_DIR, MODELS_DIR, CLASS_NAMES
+
+print(f"✓ Imports complete")
+print(f"✓ Using {N_JOBS} CPU cores for parallel processing")
+
+%matplotlib inline
+plt.style.use('seaborn-v0_8-darkgrid')
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mModuleNotFoundError[39m                       Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 25[39m
+[32m     22[39m [38;5;28;01mif[39;00m project_root [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m sys.path:
+[32m     23[39m     sys.path.insert([32m0[39m, project_root)
+[32m---> [39m[32m25[39m [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01msrc[39;00m[34;01m.[39;00m[34;01mconfig[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m DATASET_PATH, N_JOBS, EMBEDDINGS_DIR, MODELS_DIR, CLASS_NAMES
+[32m     27[39m [38;5;28mprint[39m([33mf[39m[33m"[39m[33m✓ Imports complete[39m[33m"[39m)
+[32m     28[39m [38;5;28mprint[39m([33mf[39m[33m"[39m[33m✓ Using [39m[38;5;132;01m{[39;00mN_JOBS[38;5;132;01m}[39;00m[33m CPU cores for parallel processing[39m[33m"[39m)
+
+[31mModuleNotFoundError[39m: No module named 'src'
+
